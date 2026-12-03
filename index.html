@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><link rel="manifest" href="manifest.webmanifest">
+<title>شبكتي الخاصة | لوحة VPN</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#102a43;background:#f3f7fa}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}.app{width:min(100%,460px);background:white;border:1px solid #dce6ee;border-radius:24px;padding:24px;box-shadow:0 18px 55px #102a4315}.top{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#e5f4ef;display:grid;place-items:center;font-size:24px}.muted{color:#627789;font-size:14px}.status{margin:24px 0;padding:22px;border-radius:18px;background:#f3f7fa;text-align:center}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d69b36;margin-left:7px}.status strong{font-size:20px}.field{display:block;margin:16px 0 8px;font-weight:650}select,button{width:100%;padding:14px;border-radius:12px;font:inherit}select{border:1px solid #cbd8e2;background:white;color:#102a43}button{margin-top:18px;border:0;background:#176b55;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.6}.note{font-size:12px;line-height:1.8;color:#627789;margin-top:18px;border-top:1px solid #e5edf2;padding-top:14px}.tag{display:inline-block;background:#fff4d9;color:#79540b;padding:5px 9px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body><main class="app">
+<div class="top"><div class="logo">🛡️</div><div><h1 style="font-size:22px;margin:0">شبكتي الخاصة</h1><div class="muted">لوحة إدارة الاتصال الآمن</div></div></div>
+<div class="status"><span class="dot"></span><strong id="state">غير متصل</strong><p class="muted" id="detail">هذه واجهة تجريبية ولا تنشئ نفق VPN فعليًا.</p></div>
+<label class="field" for="region">موقع الخادم المفضّل</label><select id="region"><option>خادمك الخاص (يُضاف بعد الإعداد)</option><option disabled>مواقع أخرى — تتطلب إعداد خوادم تملكها أو تديرها</option></select>
+<button id="connect" type="button">عرض حالة الاتصال التجريبية</button>
+<p class="note"><span class="tag">نسخة أولية</span><br>لا تدخل مفاتيح WireGuard أو كلمات مرور هنا. لا يوجد اتصال فعلي أو تغيير لموقع الإنترنت في هذه النسخة. إعداد VPN حقيقي يتطلب خادمًا تملكه، وتطبيقًا أصليًا يستخدم واجهات VPN الرسمية، والالتزام بقوانين بلدك وشروط مزود الخدمة. هذه الأداة ليست وسيلة لتجاوز قيود خدمات المكالمات.</p>
+</main><script>
+const b=document.querySelector('#connect'),s=document.querySelector('#state'),d=document.querySelector('#detail');b.addEventListener('click',()=>{s.textContent='وضع المعاينة';d.textContent='الواجهة تعمل محليًا فقط؛ لم يتم إنشاء اتصال VPN.';b.textContent='المعاينة مفعّلة';b.disabled=true});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
